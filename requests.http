@@ -1,0 +1,25 @@
+@api = http://localhost:8081/api
+
+### 202 - une commande pour la file
+POST {{api}}/commandes
+Content-Type: application/json
+
+{"id":"C-01","client":"Rania","montant":149.90}
+
+### 202 - les deux abonnés actifs reçoivent le message
+POST {{api}}/notifications?message=Commande%20C-01%20expediee
+
+### 400 - montant absent
+POST {{api}}/commandes
+Content-Type: application/json
+
+{"id":"C-02","client":"Rania"}
+
+### 400 - notification vide
+POST {{api}}/notifications?message=%20
+
+### 202 puis erreur côté consommateur
+POST {{api}}/commandes
+Content-Type: application/json
+
+{"id":"C-03","client":"Rania","montant":-5}
